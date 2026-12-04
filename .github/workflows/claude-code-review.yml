@@ -12,6 +12,11 @@ on:
 
 jobs:
   claude-review:
+    # Dependabot-triggered runs get no Actions secrets, so the review would
+    # always fail without CLAUDE_CODE_OAUTH_TOKEN. Skip those runs; a human
+    # push to a Dependabot branch (actor != dependabot) still gets reviewed.
+    if: github.actor != 'dependabot[bot]'
+
     # Optional: Filter by PR author
     # if: |
     #   github.event.pull_request.user.login == 'external-contributor' ||
