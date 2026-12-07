@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/vapor/multipart-kit.git",
       "state" : {
-        "revision" : "3498e60218e6003894ff95192d756e238c01f44e",
-        "version" : "4.7.1"
+        "revision" : "97770fa85128bec856dd1e8ab65c9feef7b9f1ac",
+        "version" : "4.7.2"
       }
     },
     {
