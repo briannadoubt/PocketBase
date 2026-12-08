@@ -65,17 +65,14 @@ extension NetworkInterfacing {
     
     private func debugRequest(request: URLRequest) {
         #if DEBUG
-        Self.logger.log("Requesting: \(request.cURL)")
+        Self.logger.log("Requesting: \(request.logDescription)")
         #endif
     }
 
+    /// Logs only the size: response bodies hold tokens and user records.
     private func debugResponse(_ data: Data) {
         #if DEBUG
-        if let debugResponse = String(data: data, encoding: .utf8) {
-            Self.logger.log("Response: \(debugResponse)")
-        } else {
-            Self.logger.log("Response: cannot parse")
-        }
+        Self.logger.log("Response: \(data.count) bytes")
         #endif
     }
 }

@@ -8,6 +8,28 @@
 import Foundation
 
 extension URLRequest {
+    /// A one-line description that is safe to write to a log: the method and
+    /// the URL, with no headers or body and with query values removed
+    /// (`GET https://example.com/api/logs?page&perPage`).
+    ///
+    /// Headers carry the auth token, bodies carry passwords, and query values
+    /// carry file tokens and filters, so none of them belong in a log.
+    public var logDescription: String {
+        let method = httpMethod ?? "GET"
+        guard let url, var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
+            return method
+        }
+        if let items = components.queryItems, !items.isEmpty {
+            components.queryItems = items.map { URLQueryItem(name: $0.name, value: nil) }
+        }
+        components.user = nil
+        components.password = nil
+        return "\(method) \(components.string ?? url.path)"
+    }
+
+    /// The request as a `curl` command, **including the `Authorization`
+    /// header and the body**. For pasting into a terminal while debugging;
+    /// never write it to a log.
     public var cURL: String {
         let newLine: String
         newLine = "\\\n"

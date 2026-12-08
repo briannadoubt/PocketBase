@@ -212,17 +212,13 @@ public actor Realtime: HasLogger {
         request.httpBody = try JSONEncoder().encode(body)
 
         #if DEBUG
-        Self.logger.log("Requesting: \(request.cURL)")
+        Self.logger.log("Requesting: \(request.logDescription)")
         #endif
 
         let (data, response) = try await session.data(for: request, delegate: nil)
 
         #if DEBUG
-        if let responseString = String(data: data, encoding: .utf8) {
-            Self.logger.log("Response: \(responseString)")
-        } else {
-            Self.logger.log("Response: cannot parse")
-        }
+        Self.logger.log("Response: \(data.count) bytes")
         #endif
 
         guard let httpResponse = response as? HTTPURLResponse,
@@ -246,17 +242,13 @@ public actor Realtime: HasLogger {
         request.httpBody = try JSONEncoder().encode(body)
 
         #if DEBUG
-        Self.logger.log("Requesting: \(request.cURL)")
+        Self.logger.log("Requesting: \(request.logDescription)")
         #endif
 
         do {
             let (data, _) = try await session.data(for: request, delegate: nil)
             #if DEBUG
-            if let responseString = String(data: data, encoding: .utf8) {
-                Self.logger.log("Response: \(responseString)")
-            } else {
-                Self.logger.log("Response: cannot parse")
-            }
+            Self.logger.log("Response: \(data.count) bytes")
             #else
             _ = data
             #endif
@@ -309,13 +301,8 @@ extension Realtime: EventHandler {
     ) async {
         defaults?.set(messageEvent.lastEventId, forKey: "io.pocketbase.lastEventId")
 
-        if let debugData = try? JSONSerialization.data(
-            withJSONObject: messageEvent.data,
-            options: [.prettyPrinted, .fragmentsAllowed, .withoutEscapingSlashes]
-        ),
-           let debugMessage = String(data: debugData, encoding: .utf8) {
-            Self.logger.debug("PocketBase: Received Realtime message:\n***\n \(eventType): \(debugMessage) \n***")
-        }
+        // The event type only: the payload is record data.
+        Self.logger.debug("PocketBase: Received Realtime message: \(eventType)")
 
         switch eventType {
         case "PB_CONNECT":

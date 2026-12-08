@@ -57,28 +57,15 @@ extension AdminNetworking {
         request.httpBody = body
 
         #if DEBUG
-        Self.logger.log("Requesting: \(request.cURL)")
-        Self.logger.log("Body size: \(body?.count ?? 0) bytes")
-        if let body {
-            // Show first 500 bytes as string if possible
-            if let preview = String(data: body.prefix(500), encoding: .utf8) {
-                Self.logger.log("Body preview:\n\(preview)")
-            } else {
-                // Show as hex if not valid UTF-8
-                let hexPreview = body.prefix(100).map { String(format: "%02x", $0) }.joined(separator: " ")
-                Self.logger.log("Body hex (first 100 bytes): \(hexPreview)")
-            }
-        }
+        // Method, URL and size only: headers hold the auth token and bodies
+        // hold passwords and record data.
+        Self.logger.log("Requesting: \(request.logDescription) (\(body?.count ?? 0) byte body)")
         #endif
 
         let (data, response) = try await pocketbase.networkSession.data(for: request)
 
         #if DEBUG
-        if let responseString = String(data: data, encoding: .utf8) {
-            Self.logger.log("Response: \(responseString)")
-        } else {
-            Self.logger.log("Response: cannot parse")
-        }
+        Self.logger.log("Response: \(data.count) bytes")
         #endif
 
         guard let httpResponse = response as? HTTPURLResponse else {
