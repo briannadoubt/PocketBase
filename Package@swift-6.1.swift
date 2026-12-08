@@ -3,13 +3,10 @@
 import PackageDescription
 import CompilerPluginSupport
 
-// swift-collections 1.7.0+ requires swift-tools-version 6.2, so Swift 6.1 toolchains must stay on 1.6.x.
-// Swift 6.1 then re-resolves past a newer Package.resolved pin instead of failing to load its manifest.
-#if compiler(>=6.2)
-let swiftCollectionsRequirement: Range<Version> = "1.1.2"..<"2.0.0"
-#else
+// Only Swift 6.1 toolchains load this manifest; Swift 6.2+ use Package.swift.
+// swift-collections 1.7.0+ requires swift-tools-version 6.2, so Swift 6.1 stays on 1.6.x and
+// re-resolves past the newer Package.resolved pin instead of failing to load its manifest.
 let swiftCollectionsRequirement: Range<Version> = "1.1.2"..<"1.7.0"
-#endif
 
 let package = Package(
     name: "PocketBase",
@@ -76,6 +73,10 @@ let package = Package(
         .testTarget(
             name: "PocketBaseTests",
             dependencies: ["PocketBase", "TestUtilities"]
+        ),
+        .testTarget(
+            name: "PocketBaseAdminTests",
+            dependencies: ["PocketBase", "PocketBaseAdmin", "TestUtilities"]
         ),
         .plugin(
             name: "PocketBasePlugin",

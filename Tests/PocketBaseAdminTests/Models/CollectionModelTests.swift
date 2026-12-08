@@ -309,8 +309,8 @@ struct CollectionCreateRequestTests {
         let request = CollectionCreateRequest(
             name: "published_posts",
             type: .view,
-            viewQuery: "SELECT id, title, created FROM posts WHERE published = true",
-            viewRule: ""
+            viewRule: "",
+            viewQuery: "SELECT id, title, created FROM posts WHERE published = true"
         )
 
         let encoded = try JSONEncoder().encode(request)
