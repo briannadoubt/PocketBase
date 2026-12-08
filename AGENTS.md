@@ -45,11 +45,13 @@ swift test --filter PocketBaseMacrosTests
 ### Integration tests
 
 ```bash
-swift test --filter PocketBaseIntegrationTests
+Tests/pocketbase/serve.sh   # downloads + verifies the pinned PocketBase release, applies Tests/pocketbase/pb_migrations, starts it
+POCKETBASE_INTEGRATION_URL=http://127.0.0.1:8090 swift test --filter PocketBaseIntegrationTests
 ```
 
 Notes:
-- Integration tests depend on local runtime/container setup and may be skipped in environments without required tooling.
+- Integration tests are skipped unless `POCKETBASE_INTEGRATION_URL` is set. CI runs them the same way on both jobs.
+- Schema changes the tests depend on go in `Tests/pocketbase/pb_migrations`.
 
 ### Makefile helpers
 

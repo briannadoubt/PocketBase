@@ -9,6 +9,12 @@
     }
   ],
   "defaultOptions" : {
+    "environmentVariableEntries" : [
+      {
+        "key" : "POCKETBASE_INTEGRATION_URL",
+        "value" : "http:\/\/127.0.0.1:8090"
+      }
+    ],
     "codeCoverage" : {
       "targets" : [
         {

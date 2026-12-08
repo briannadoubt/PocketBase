@@ -66,7 +66,7 @@ let package = Package(
         ),
         .testTarget(
             name: "PocketBaseIntegrationTests",
-            dependencies: ["PocketBase", "TestUtilities", "PocketBaseServerLib"]
+            dependencies: ["PocketBase", "TestUtilities"]
         ),
         .testTarget(
             name: "PocketBaseMacrosTests",
