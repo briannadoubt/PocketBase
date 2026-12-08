@@ -3,6 +3,14 @@
 import PackageDescription
 import CompilerPluginSupport
 
+// swift-collections 1.7.0+ requires swift-tools-version 6.2, so Swift 6.1 toolchains must stay on 1.6.x.
+// Swift 6.1 then re-resolves past a newer Package.resolved pin instead of failing to load its manifest.
+#if compiler(>=6.2)
+let swiftCollectionsRequirement: Range<Version> = "1.1.2"..<"2.0.0"
+#else
+let swiftCollectionsRequirement: Range<Version> = "1.1.2"..<"1.7.0"
+#endif
+
 let package = Package(
     name: "PocketBase",
     platforms: [
@@ -24,7 +32,7 @@ let package = Package(
         .package(url: "https://github.com/kishikawakatsumi/KeychainAccess.git", .upToNextMajor(from: "4.0.0")),
         .package(url: "https://github.com/swiftlang/swift-syntax", "509.0.0"..<"603.0.0"),
         .package(url: "https://github.com/apple/swift-async-algorithms.git", .upToNextMajor(from: "1.0.0")),
-        .package(url: "https://github.com/apple/swift-collections.git", .upToNextMajor(from: "1.1.2")),
+        .package(url: "https://github.com/apple/swift-collections.git", swiftCollectionsRequirement),
         .package(url: "https://github.com/vapor/multipart-kit.git", .upToNextMajor(from: "4.0.0")),
     ],
     targets: [
