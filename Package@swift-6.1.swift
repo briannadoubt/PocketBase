@@ -78,6 +78,10 @@ let package = Package(
             name: "PocketBaseAdminTests",
             dependencies: ["PocketBase", "PocketBaseAdmin", "TestUtilities"]
         ),
+        .testTarget(
+            name: "PocketBaseIntegrationTests",
+            dependencies: ["PocketBase", "TestUtilities"]
+        ),
         .plugin(
             name: "PocketBasePlugin",
             capability: .command(

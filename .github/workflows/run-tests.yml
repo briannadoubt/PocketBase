@@ -37,6 +37,15 @@ jobs:
       run: swift test --filter PocketBaseAdminTests
     - name: Run Macro Tests
       run: swift test --filter PocketBaseMacrosTests
+    - name: Start PocketBase Server
+      run: Tests/pocketbase/serve.sh
+    - name: Run Integration Tests
+      env:
+        POCKETBASE_INTEGRATION_URL: http://127.0.0.1:8090
+      run: swift test --filter PocketBaseIntegrationTests
+    - name: PocketBase Server Log
+      if: failure()
+      run: cat .build/pocketbase/server.log || true
 
   unit-tests-swift-6_2:
     name: Unit Tests (Swift 6.2 / macOS 26)
@@ -59,10 +68,12 @@ jobs:
       run: swift test --filter PocketBaseAdminTests
     - name: Run Macro Tests
       run: swift test --filter PocketBaseMacrosTests
+    - name: Start PocketBase Server
+      run: Tests/pocketbase/serve.sh
     - name: Run Integration Tests
-      run: |
-        if command -v container >/dev/null 2>&1; then
-          swift test --filter PocketBaseIntegrationTests
-        else
-          echo "Skipping integration tests because Apple container CLI is not installed on this runner."
-        fi
+      env:
+        POCKETBASE_INTEGRATION_URL: http://127.0.0.1:8090
+      run: swift test --filter PocketBaseIntegrationTests
+    - name: PocketBase Server Log
+      if: failure()
+      run: cat .build/pocketbase/server.log || true

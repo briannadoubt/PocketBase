@@ -11,8 +11,9 @@ swift build
 # Run unit tests only (excludes integration tests)
 swift test --filter PocketBaseTests
 
-# Run all tests including integration (requires macOS 26+ and container setup)
-swift test
+# Run integration tests against a local PocketBase server (downloads the pinned release)
+Tests/pocketbase/serve.sh
+POCKETBASE_INTEGRATION_URL=http://127.0.0.1:8090 swift test --filter PocketBaseIntegrationTests
 
 # Run a specific test
 swift test --filter PocketBaseTests.testSpecificFunction
@@ -79,6 +80,6 @@ All containerization code requires `@available(macOS 26.0, *)` annotations.
 
 - **PocketBaseTests** - Unit tests (no server required)
 - **PocketBaseMacrosTests** - Macro expansion tests using SwiftSyntaxMacrosTestSupport
-- **PocketBaseIntegrationTests** - Requires running PocketBase server; skips gracefully if unavailable
+- **PocketBaseIntegrationTests** - Requires a running PocketBase server; skipped unless `POCKETBASE_INTEGRATION_URL` is set
 
-Integration tests use `PocketBaseServerLauncher` to manage a shared container instance.
+Integration tests run against the server started by `Tests/pocketbase/serve.sh` (official PocketBase release + `Tests/pocketbase/pb_migrations`) and are skipped unless `POCKETBASE_INTEGRATION_URL` is set.
