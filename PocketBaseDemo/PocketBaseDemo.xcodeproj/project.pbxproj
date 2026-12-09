@@ -212,7 +212,7 @@
 			);
 			mainGroup = 034922C22C635F4900FC5AFD;
 			packageReferences = (
-				034922F92C635FA200FC5AFD /* XCLocalSwiftPackageReference "../../PocketBase" */,
+				034922F92C635FA200FC5AFD /* XCLocalSwiftPackageReference ".." */,
 			);
 			productRefGroup = 034922CC2C635F4900FC5AFD /* Products */;
 			projectDirPath = "";
@@ -631,16 +631,16 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		034922F92C635FA200FC5AFD /* XCLocalSwiftPackageReference "../../PocketBase" */ = {
+		034922F92C635FA200FC5AFD /* XCLocalSwiftPackageReference ".." */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = ../../PocketBase;
+			relativePath = ..;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		0303CF142C6C630400567515 /* PocketBaseUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 034922F92C635FA200FC5AFD /* XCLocalSwiftPackageReference "../../PocketBase" */;
+			package = 034922F92C635FA200FC5AFD /* XCLocalSwiftPackageReference ".." */;
 			productName = PocketBaseUI;
 		};
 		034922FA2C635FA200FC5AFD /* PocketBase */ = {
