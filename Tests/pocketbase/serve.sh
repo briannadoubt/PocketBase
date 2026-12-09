@@ -45,6 +45,11 @@ if [[ -f "$WORK/server.pid" ]] && kill -0 "$(cat "$WORK/server.pid")" 2>/dev/nul
   sleep 1
 fi
 
+if curl -fsS "http://$ADDR/api/health" >/dev/null 2>&1; then
+  echo "Something is already serving on $ADDR; stop it or set POCKETBASE_ADDR to another host:port." >&2
+  exit 1
+fi
+
 rm -rf "$WORK/pb_data"
 "$BIN" serve \
   --http "$ADDR" \
@@ -54,6 +59,9 @@ rm -rf "$WORK/pb_data"
 echo $! >"$WORK/server.pid"
 
 for _ in $(seq 1 60); do
+  if ! kill -0 "$(cat "$WORK/server.pid")" 2>/dev/null; then
+    break
+  fi
   if curl -fsS "http://$ADDR/api/health" >/dev/null 2>&1; then
     echo "PocketBase $VERSION running at http://$ADDR (pid $(cat "$WORK/server.pid"), log $WORK/server.log)"
     echo "export POCKETBASE_INTEGRATION_URL=http://$ADDR"

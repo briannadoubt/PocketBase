@@ -160,6 +160,7 @@ struct PocketBaseIntegrationTests {
             )
         )
         var allPosts = try await posts.list()
+        await waitUntil { events.map(\.action) == [.create] }
         #expect(events.map(\.action) == [.create])
     //    #expect(events.map(\.record) == allPosts.items)
         #expect(allPosts.items.count == 1)
@@ -173,6 +174,7 @@ struct PocketBaseIntegrationTests {
         post = try await posts.update(post)
         #expect(post.title == "Updated Title")
 
+        await waitUntil { events.map(\.action) == [.create, .update] }
         #expect(events.map(\.action) == [.create, .update])
 
         let comments = pb.collection(Comment.self)
@@ -190,6 +192,7 @@ struct PocketBaseIntegrationTests {
         // View the same post
         let theSamePost = try await posts.view(id: post.id)
         #expect(post.id == theSamePost.id)
+        await waitUntil { events.map(\.action) == [.create, .update] }
         #expect(events.map(\.action) == [.create, .update])
 
         #expect(theSamePost.postComments.count == 1)
@@ -208,6 +211,7 @@ struct PocketBaseIntegrationTests {
         allPosts = try await posts.list()
         #expect(allPosts.items.count == 0)
 
+        await waitUntil { events.map(\.action) == [.create, .update, .delete] }
         #expect(events.map(\.action) == [.create, .update, .delete])
 
         try await tags.delete(tag1)
@@ -240,5 +244,19 @@ struct PocketBaseIntegrationTests {
         // Auth store should be empty after deleting user
         #expect(pb.authStore.isValid == false)
         #expect(pb.authStore.token == nil)
+    }
+}
+
+/// Realtime events arrive over SSE independently of the HTTP call that caused
+/// them, so give them a moment instead of asserting the instant it returns.
+@MainActor
+private func waitUntil(
+    timeout: Duration = .seconds(10),
+    _ condition: () -> Bool
+) async {
+    let clock = ContinuousClock()
+    let deadline = clock.now + timeout
+    while !condition(), clock.now < deadline {
+        try? await Task.sleep(for: .milliseconds(50))
     }
 }
